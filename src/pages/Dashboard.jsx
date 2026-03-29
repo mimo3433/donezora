@@ -211,9 +211,15 @@ function Dashboard({ user }) {
 
             {settings.listMode === 'infinite' && visibleCount < filteredTasks.length ? (
               <div ref={sentinelRef} className="load-more">
-                <button className="btn active" onClick={() => setVisibleCount((prev) => prev + pageSize)}>
-                  Load more
+                <button className="load-more-btn" onClick={() => setVisibleCount((prev) => prev + pageSize)}>
+                  <span>Load more</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
                 </button>
+                <span className="load-more-hint">
+                  Showing {visibleCount} of {filteredTasks.length} tasks
+                </span>
               </div>
             ) : null}
           </>
